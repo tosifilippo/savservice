@@ -781,6 +781,10 @@ h2 {
     flex-wrap: wrap;
     justify-content: center;
     gap: 40px;
+    /* sotto i 1168px al massimo tre card per riga (3 + 2 invece di
+       4 + 1); sopra, tutte in una riga: vedi la media query sotto */
+    max-width: 780px;
+    margin: 0 auto;
 }
 .team-card {
     flex: 1 1 200px;
@@ -858,6 +862,14 @@ h2 {
 }
 .team-contacts a:hover { color: var(--purple); }
 .team-contacts svg { flex-shrink: 0; color: var(--blue); }
+
+/* Cinque persone in una riga: le email non vanno a capo e la più lunga
+   misura circa 200px a 12px, quindi spazi e margini interni stretti. */
+@media (min-width: 1168px) {
+    .team-grid { max-width: none; flex-wrap: nowrap; gap: 16px; }
+    .team-card { flex: 1 1 0; min-width: 0; padding: 12px 6px; }
+    .team-grid .team-contacts a { font-size: 12px; }
+}
 
 /* ── Team modal ───────────────────────────────────────────────── */
 .team-modal {
