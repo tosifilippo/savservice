@@ -30,9 +30,13 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
     <link rel="alternate icon" href="assets/favicon.svg?v=2">
 
+    <link rel="preload" href="assets/fonts/CormorantGaramond-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/Manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css?v=56">
+    <link rel="stylesheet" href="css/restyling.css?v=1">
 </head>
 <body>
+
 
     <!-- NAV -->
     <nav class="nav" id="nav">
@@ -41,8 +45,9 @@
                 <img src="assets/logo-SAV.svg" alt="SAV Service" height="38">
             </a>
             <ul class="nav-links" id="nav-links">
-                <li><a href="#cosa-facciamo">Servizi</a></li>
-                <li><a href="#casistiche">Casistiche</a></li>
+                <li><a href="#misure">Misure</a></li>
+                <li><a href="#case-history">Case history</a></li>
+                <li><a href="#metodo">Come lavoriamo</a></li>
                 <li><a href="#team">Il team</a></li>
                 <li><a href="#eventi">Eventi</a></li>
             </ul>
@@ -52,8 +57,9 @@
             </button>
         </div>
         <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
-            <a href="#cosa-facciamo">Servizi</a>
-            <a href="#casistiche">Casistiche</a>
+            <a href="#misure">Misure</a>
+            <a href="#case-history">Case history</a>
+            <a href="#metodo">Come lavoriamo</a>
             <a href="#team">Il team</a>
             <a href="#eventi">Eventi</a>
             <a href="#contatti" class="btn btn-primary">Contattaci</a>
@@ -64,22 +70,22 @@
     <section class="hero hero-split" id="hero">
         <div class="hero-split-left">
             <div class="hero-split-content reveal">
-                <div class="hero-badge">Consulenza specializzata in agevolazioni fiscali</div>
-                <h1>Trasformiamo i tuoi <span class="hero-split-accent">investimenti</span> in risorse concrete</h1>
-                <p class="hero-sub">SAV Service affianca le imprese nel recuperare risorse economiche attraverso le agevolazioni previste dalla normativa vigente. Dal credito d'imposta all'iperammortamento: massimizziamo ogni opportunità.</p>
+                <div class="hero-badge">Finanza agevolata · Verona e Sardegna</div>
+                <h1>Finanza agevolata<br>per chi <em>investe</em>.</h1>
+                <p class="hero-sub">Crediti d'imposta, iperammortamento, bandi e contributi per le imprese. Seguiamo ogni progetto dalla prevalutazione alla rendicontazione, fino ai controlli.</p>
                 <div class="hero-actions">
-                    <a href="#contatti" class="btn btn-primary btn-lg">Richiedi una consulenza gratuita</a>
-                    <a href="#cosa-facciamo" class="btn btn-ghost-dark btn-lg">Scopri i servizi</a>
+                    <a href="#contatti" class="btn btn-gold btn-lg">Richiedi una consulenza gratuita</a>
+                    <a href="#misure" class="btn btn-ghost-dark btn-lg pv-hide-sm">Scopri i servizi</a>
                 </div>
             </div>
             <div class="hero-stats-bar reveal reveal-delay-1">
                 <div class="hero-sbi">
-                    <span class="hero-sbi-num">60%</span>
-                    <span class="hero-sbi-label">Credito ZES</span>
+                    <span class="hero-sbi-num"><span data-count="200">200</span><small>mln</small></span>
+                    <span class="hero-sbi-label">Di euro rendicontati</span>
                 </div>
                 <div class="hero-sbi">
-                    <span class="hero-sbi-num">45%</span>
-                    <span class="hero-sbi-label">Iperammortamento</span>
+                    <span class="hero-sbi-num"><span data-count="150">150</span>+</span>
+                    <span class="hero-sbi-label">Imprese clienti</span>
                 </div>
                 <div class="hero-sbi">
                     <span class="hero-sbi-num">24h</span>
@@ -90,113 +96,152 @@
         <div class="hero-split-right" aria-hidden="true"></div>
     </section>
 
-    <!-- COSA FACCIAMO -->
-    <section class="section" id="cosa-facciamo">
+    <!-- ZES 2027 -->
+    <div class="pv-zes">
+        <div class="container">
+            <div class="pv-zes-num"><span id="zes-days">—</span><small>giorni all'apertura</small></div>
+            <div class="pv-zes-text">
+                <strong>ZES Unica 2027: la prenotazione apre il 31 marzo.</strong>
+                Comunicazione preventiva dal 31 marzo al 30 maggio, per investimenti effettuati nel 2027. Progetto minimo € 200.000.
+            </div>
+            <a href="#contatti" class="btn btn-primary">Prenota la prevalutazione</a>
+        </div>
+    </div>
+
+    <!-- MISURE -->
+    <section class="section" id="misure">
+        <span id="cosa-facciamo" aria-hidden="true"></span>
         <div class="container">
             <div class="section-header reveal">
-                <div class="section-label">Cosa facciamo</div>
-                <h2>Agevolazioni su misura per ogni investimento</h2>
-                <p>Identifichiamo gli strumenti giusti per la tua azienda e gestiamo l'intero processo, dalla prima analisi alla rendicontazione finale.</p>
+                <div class="section-label">Agevolazioni</div>
+                <h2>Le misure che <em>gestiamo</em>.</h2>
+                <p>Per ogni misura è disponibile una scheda sintetica con requisiti, scadenze ed esempi di calcolo.</p>
             </div>
             <div class="cards-grid cards-grid-3 reveal">
-                <div class="card card-service" id="service-zes">
-                    <div class="card-photo" style="background-image: url('assets/img/service-zes.jpg')"></div>
-                    <div class="card-icon icon-purple-blue">
-                        <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M9 8h1M9 12h1M9 16h1M14 8h1M14 12h1M14 16h1M5 21V5a2 2 0 012-2h10a2 2 0 012 2v16"/></svg>
-                    </div>
-                    <div class="card-badge">D.L. 124/23</div>
-                    <h3>Credito d'Imposta ZES</h3>
-                    <p>Fino al <strong>60%</strong> di credito per investimenti in beni strumentali nelle Zone Economiche Speciali. Valido per investimenti dal 1° gennaio 2026 al 31 dicembre 2028.</p>
-                    <div class="card-stat">Fino al <span>60%</span></div>
+                <div class="card card-service pv-measure">
+                    <div class="card-photo" style="background-image:url('assets/img/misura_zes.jpg')"></div>
+                    <div class="card-badge">Credito d'imposta</div>
+                    <h3>ZES Unica 2027</h3>
+                    <p>Terreni, immobili strumentali, impianti e macchinari nel Mezzogiorno e nei comuni ammessi di Abruzzo, Marche e Umbria. Progetto minimo € 200.000.</p>
+                    <div class="pv-pct"><small>fino al</small><b>60%</b><span>dell'investimento</span></div>
+                    <a class="pv-link" href="assets/docs/Scheda_sintetica_ZES_Unica_2027_v2.pdf" download>Scarica la scheda <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
                 </div>
-                <div class="card card-service" id="service-bandi">
-                    <div class="card-photo" style="background-image: url('assets/img/service-bandi.jpg')"></div>
-                    <div class="card-icon icon-blue-teal">
-                        <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                    </div>
-                    <div class="card-badge">Fondo perduto</div>
-                    <h3>Bandi e contributi a fondo perduto</h3>
-                    <p>Bandi nazionali e regionali e contributi a fondo perduto: individuiamo quelli più adatti alla tua azienda e gestiamo l'intera pratica, dalla domanda alla rendicontazione.</p>
-                    <div class="card-stat">Bandi e <span>fondo perduto</span></div>
-                </div>
-                <div class="card card-service" id="service-ammortamento">
-                    <div class="card-photo" style="background-image: url('assets/img/service-ammortamento.jpg')"></div>
-                    <div class="card-icon icon-teal-purple">
-                        <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                    </div>
-                    <div class="card-badge">2026–2028</div>
+                <div class="card card-service pv-measure">
+                    <div class="card-photo" style="background-image:url('assets/img/misura_iperammortamento.jpg')"></div>
+                    <div class="card-badge">2026 – 2028</div>
                     <h3>Iperammortamento</h3>
-                    <p>Fino al <strong>45%</strong> di incentivo su macchinari 4.0 e impianti di energia rinnovabile. Il percorso ideale per chi investe in produttività e sostenibilità.</p>
-                    <div class="card-stat">Fino al <span>45%</span></div>
+                    <p>Beni strumentali 4.0, software e impianti di autoproduzione da fonti rinnovabili, con comunicazioni sulla piattaforma GSE.</p>
+                    <div class="pv-pct"><small>fino al</small><b>180%</b><span>di maggiorazione</span></div>
+                    <a class="pv-link" href="assets/docs/Scheda_sintetica_Iperammortamento_2026-2028_v3.pdf" download>Scarica la scheda <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+                </div>
+                <div class="card card-service pv-measure">
+                    <div class="card-photo" style="background-image:url('assets/img/misura_sabatini.jpg')"></div>
+                    <div class="card-badge">PMI</div>
+                    <h3>Nuova Sabatini</h3>
+                    <p>Contributo del Ministero su finanziamenti e leasing per macchinari, impianti e tecnologie digitali, da € 20.000 a € 4 milioni.</p>
+                    <div class="pv-pct"><small>fino al</small><b>10%</b><span>a fondo perduto</span></div>
+                    <a class="pv-link" href="assets/docs/Scheda_sintetica_Nuova_Sabatini_v3.pdf" download>Scarica la scheda <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+                </div>
+                <div class="card card-service pv-measure">
+                    <div class="card-photo" style="background-image:url('assets/img/service-bandi.jpg')"></div>
+                    <div class="card-badge">Fondo perduto</div>
+                    <h3>Bandi e contributi</h3>
+                    <p>Investimenti Sostenibili 4.0, Parco Agrisolare e programmi regionali FESR: individuiamo il bando adatto e seguiamo la pratica fino alla rendicontazione.</p>
+                    <a class="pv-link solo" href="#contatti">Chiedi una verifica <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                </div>
+                <div class="card card-service pv-measure">
+                    <div class="card-photo" style="background-image:url('assets/img/metodo_riunione.jpg')"></div>
+                    <div class="card-badge">Assistenza</div>
+                    <h3>Controlli e verifiche</h3>
+                    <p>Affianchiamo l'impresa nei controlli di Agenzia delle Entrate, Guardia di Finanza ed enti gestori sulle agevolazioni già ottenute.</p>
+                    <a class="pv-link solo" href="#contatti">Contattaci <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg></a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CASISTICHE -->
-    <section class="section section-alt" id="casistiche">
+    <!-- CASE HISTORY -->
+    <section class="section section-alt" id="case-history">
+        <span id="casistiche" aria-hidden="true"></span>
         <div class="container">
             <div class="section-header reveal">
-                <div class="section-label">Casistiche</div>
-                <h2>Risultati concreti, settore per settore</h2>
-                <p>Ogni azienda è diversa. Questi sono alcuni esempi di come abbiamo aiutato imprese reali a recuperare risorse significative.</p>
+                <div class="section-label">Case history</div>
+                <h2>Alcuni progetti dei <em>nostri clienti</em>.</h2>
+                <p>Casi reali, presentati in forma anonima: quanto hanno investito, con quali misure e quanto credito hanno maturato.</p>
+            </div>
+            <div class="pv-totals reveal">
+                <div><b>€ <span data-count="5.8" data-dec="1">5,8</span> mln</b><span>di credito d'imposta maturato</span></div>
+                <div><b>€ <span data-count="13.2" data-dec="1">13,2</span> mln</b><span>di investimenti agevolati</span></div>
+                <div><b data-count="5">5</b><span>casi, senza i progetti 2026 in corso</span></div>
+            </div>
+            <div class="cards-grid cards-grid-3 reveal" id="cases"></div>
+        </div>
+    </section>
+
+    <div class="pv-modal" id="case-modal" aria-hidden="true">
+        <div class="pv-modal-bg" data-close></div>
+        <div class="pv-modal-card" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+            <div class="pv-modal-hero">
+                <button class="pv-modal-close" data-close aria-label="Chiudi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
+                <span class="pill pill-gold">Case history</span>
+                <h3 id="case-modal-title"></h3>
+                <div id="case-modal-sub"></div>
+                <div class="pv-kpis" id="case-modal-kpis"></div>
+            </div>
+            <div class="pv-modal-body">
+                <h4>Il percorso</h4>
+                <ol class="pv-timeline" id="case-modal-timeline"></ol>
+                <h4>Cosa mostra questo caso</h4>
+                <div class="pv-lessons" id="case-modal-lessons"></div>
+                <div class="pv-modal-foot">
+                    <a class="btn btn-primary" id="case-modal-pdf" href="#" download>Scarica il PDF completo</a>
+                    <a class="btn btn-ghost" href="#contatti" data-close>Ho un progetto simile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTORI -->
+    <section class="section section-alt pv-settori" id="settori">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Settori</div>
+                <h2>Le imprese che <em>seguiamo</em>.</h2>
+                <p>Oltre 150 imprese clienti, attive in settori molto diversi tra loro.</p>
             </div>
             <div class="cards-grid cards-grid-4 reveal">
-                <div class="card card-case">
-                    <div class="card-photo" style="background-image: url('assets/img/case-rifiuti.jpg')"></div>
-                    <div class="case-ateco">ATECO #38</div>
-                    <h3>Smaltimento rifiuti</h3>
-                    <p>Azienda nel settore gestione rifiuti speciali: accesso combinato a ZES Unica e Iperammortamento su nuovi impianti di trattamento.</p>
-                    <div class="case-tags">
-                        <span class="tag">ZES Unica</span>
-                        <span class="tag">Iperammortamento</span>
-                    </div>
-                    <div class="case-result">
-                        <span class="case-result-label">Beneficio totale</span>
-                        <span class="case-number">fino al 75%</span>
-                    </div>
-                </div>
-                <div class="card card-case">
-                    <div class="card-photo" style="background-image: url('assets/img/case-freddo.jpg')"></div>
-                    <div class="case-ateco">ATECO #52</div>
-                    <h3>Filiera del freddo</h3>
-                    <p>Operatore logistico nel trasporto refrigerato: ottimizzazione degli incentivi su impianti frigoriferi e flotta veicoli.</p>
-                    <div class="case-tags">
-                        <span class="tag">Iperammortamento</span>
-                        <span class="tag">Contributo a fondo perduto</span>
-                    </div>
-                    <div class="case-result">
-                        <span class="case-result-label">Riduzione costi</span>
-                        <span class="case-number">oltre 50%</span>
-                    </div>
-                </div>
-                <div class="card card-case">
-                    <div class="card-photo" style="background-image: url('assets/img/case-alimentare.jpg')"></div>
-                    <div class="case-ateco">ATECO #10</div>
-                    <h3>Industria alimentare</h3>
-                    <p>Produttore agroalimentare con investimenti in linee di confezionamento e sistemi di tracciabilità.</p>
-                    <div class="case-tags">
-                        <span class="tag">Industria 4.0</span>
-                        <span class="tag">Sabatini</span>
-                    </div>
-                    <div class="case-result">
-                        <span class="case-result-label">Costi recuperati</span>
-                        <span class="case-number">oltre 60%</span>
-                    </div>
-                </div>
-                <div class="card card-case">
-                    <div class="card-photo" style="background-image: url('assets/img/case-fotovoltaico.jpg')"></div>
-                    <div class="case-ateco">Fotovoltaico · Sud Italia</div>
-                    <h3>Efficientamento energetico</h3>
-                    <p>Installatore di impianti fotovoltaici nelle regioni ZES: credito d'imposta massimo sugli impianti installati per i clienti finali.</p>
-                    <div class="case-tags">
-                        <span class="tag">ZES Unica</span>
-                    </div>
-                    <div class="case-result">
-                        <span class="case-result-label">Credito ZES</span>
-                        <span class="case-number">fino al 60%</span>
-                    </div>
-                </div>
+                <div class="pv-sector pv-sector-link" data-case="0" role="button" tabindex="0" aria-label="Logistica e freddo: leggi il caso" style="background-image:url('assets/img/settore_freddo.jpg')"><span class="pill pill-gold">Case history</span><span class="pv-sector-name">Logistica e freddo</span></div>
+                <div class="pv-sector" style="background-image:url('assets/img/cover_linea-robotizzata.jpg');background-position:center 35%"><span class="pv-sector-name">Manifattura</span></div>
+                <div class="pv-sector pv-sector-link" data-case="1" role="button" tabindex="0" aria-label="Turismo e ricettivo: leggi il caso" style="background-image:url('assets/img/settore_turismo.jpg')"><span class="pill pill-gold">Case history</span><span class="pv-sector-name">Turismo e ricettivo</span></div>
+                <div class="pv-sector" style="background-image:url('assets/img/settore_rifiuti.jpg')"><span class="pv-sector-name">Trattamento rifiuti</span></div>
+                <div class="pv-sector pv-sector-link" data-case="3" role="button" tabindex="0" aria-label="Commercio e GDO: leggi il caso" style="background-image:url('assets/img/settore_gdo.jpg')"><span class="pill pill-gold">Case history</span><span class="pv-sector-name">Commercio e GDO</span></div>
+                <div class="pv-sector" style="background-image:url('assets/img/settore_agroalimentare.jpg')"><span class="pv-sector-name">Agroalimentare</span></div>
+                <div class="pv-sector pv-sector-link" data-case="2" role="button" tabindex="0" aria-label="Nautica da diporto: leggi il caso" style="background-image:url('assets/img/settore_nautica.jpg')"><span class="pill pill-gold">Case history</span><span class="pv-sector-name">Nautica da diporto</span></div>
+                <div class="pv-sector" style="background-image:url('assets/img/settore_edilizia.jpg')"><span class="pv-sector-name">Edilizia</span></div>
+                <div class="pv-sector" style="background-image:url('assets/img/settore_sanita.jpg')"><span class="pv-sector-name">Sanità privata</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COME LAVORIAMO -->
+    <section class="section" id="metodo">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Metodo</div>
+                <h2>Come <em>lavoriamo</em>.</h2>
+                <p>Seguiamo il progetto in tutte le sue fasi, dalla prevalutazione ai controlli.</p>
+            </div>
+            <ol class="pv-steps reveal">
+                <li><span class="pv-step-n">01</span><b>Prevalutazione</b><p>Verifichiamo requisiti, misure applicabili e cumulo prima che l'investimento parta.</p></li>
+                <li><span class="pv-step-n">02</span><b>Progettazione</b><p>Impostiamo il progetto e predisponiamo domande e comunicazioni agli enti.</p></li>
+                <li><span class="pv-step-n">03</span><b>Esecuzione</b><p>Seguiamo ordini, fatture e pagamenti perché siano conformi alla misura.</p></li>
+                <li><span class="pv-step-n">04</span><b>Rendicontazione</b><p>Prepariamo il fascicolo, curiamo la certificazione dei costi e l'invio finale.</p></li>
+                <li><span class="pv-step-n">05</span><b>Mantenimento</b><p>Assistiamo l'impresa nella fruizione del beneficio, nei vincoli e nei controlli.</p></li>
+            </ol>
+            <div class="pv-note reveal">
+                <img class="pv-blu-posato" src="assets/img/blu-posato.png" alt="" aria-hidden="true">
+                <p>Ogni pratica ha un <em>referente dedicato</em>, dall'avvio alla chiusura.</p>
+                <a href="#team" class="btn btn-primary">Conosci il team</a>
             </div>
         </div>
     </section>
@@ -206,7 +251,7 @@
         <div class="container">
             <div class="section-header reveal">
                 <div class="section-label">Il team</div>
-                <h2>Le persone dietro ogni pratica</h2>
+                <h2>Le persone dietro <em>ogni pratica</em>.</h2>
                 <p>Competenze diverse, un solo obiettivo: trasformare la normativa in benefici concreti per la tua azienda.</p>
             </div>
             <div class="team-featured reveal" data-team-card tabindex="0" role="button" aria-haspopup="dialog"
@@ -322,12 +367,34 @@
         </div>
     </div>
 
+    <!-- STORIA -->
+    <section class="section pv-history-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label section-label-light">La nostra storia</div>
+                <h2>Dal 2018 <em>a oggi</em>.</h2>
+                <p>Oltre 200 milioni di euro di progetti rendicontati per le imprese clienti.</p>
+            </div>
+            <div class="pv-history-wrap reveal">
+                <img class="pv-blu-volo" src="assets/img/blu-volo.png" alt="" aria-hidden="true">
+                <div class="pv-history">
+                    <div class="pv-hist"><div class="pv-hist-year">2018</div><div class="pv-hist-dot"></div><p>Nasce SAV Service</p></div>
+                    <div class="pv-hist"><div class="pv-hist-year">2020</div><div class="pv-hist-dot"></div><p>Primi € 10 milioni di progetti finanziati</p></div>
+                    <div class="pv-hist"><div class="pv-hist-year">2022</div><div class="pv-hist-dot"></div><p>€ 50 milioni di progetti finanziati</p></div>
+                    <div class="pv-hist"><div class="pv-hist-year">2023</div><div class="pv-hist-dot"></div><p>€ 75 milioni di progetti finanziati</p></div>
+                    <div class="pv-hist"><div class="pv-hist-year">2024</div><div class="pv-hist-dot"></div><p>Oltre € 100 milioni di progetti finanziati</p></div>
+                    <div class="pv-hist now"><div class="pv-hist-year">2026</div><div class="pv-hist-dot"></div><p>Oltre € 200 milioni di progetti rendicontati</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- EVENTI -->
     <section class="section section-alt" id="eventi">
         <div class="container">
             <div class="section-header reveal">
                 <div class="section-label">Eventi</div>
-                <h2>Eventi e incontri sul territorio</h2>
+                <h2>Eventi e incontri <em>sul territorio</em>.</h2>
                 <p>Organizziamo regolarmente convegni, tavole rotonde e incontri formativi dedicati alla finanza agevolata. Dell'ultimo appuntamento, a Olbia, puoi rivedere la registrazione completa.</p>
             </div>
             <div class="eventi-prossimi-grid reveal">
@@ -418,14 +485,13 @@
             </div>
         </div>
     </section>
-
     <!-- LAVORA CON NOI -->
     <section class="section-lavora" id="lavora-con-noi">
         <div class="lavora-split">
             <div class="lavora-left reveal">
                 <div class="lavora-text">
                     <div class="section-label section-label-light">Lavora con noi</div>
-                    <h2>Costruiamo insieme la rete degli investimenti agevolati</h2>
+                    <h2>Costruiamo insieme la rete degli <em>investimenti agevolati</em>.</h2>
                     <p>Siamo alla ricerca di professionisti e partner commerciali interessati a collaborare nel mondo degli investimenti agevolati.</p>
                     <ul class="lavora-list">
                         <li>Agenti e venditori nel settore macchinari e impianti</li>
@@ -440,12 +506,27 @@
         </div>
     </section>
 
+    <!-- CHIUSURA -->
+    <section class="pv-cta">
+        <div class="pv-cta-img" role="img" aria-label="Blu, il pappagallo di SAV Service, in volo su un porto della Sardegna"></div>
+        <div class="pv-cta-text reveal">
+            <div class="section-label">Parliamone</div>
+            <h2>Hai un progetto<br>per il <em>2027</em>?</h2>
+            <p>Raccontaci l'investimento che hai in programma: verifichiamo le misure applicabili e stimiamo il beneficio, senza impegno.</p>
+            <div class="pv-cta-actions">
+                <a href="#contatti" class="btn btn-gold btn-lg">Richiedi una prevalutazione</a>
+                <a href="https://www.instagram.com/savservice_/" target="_blank" rel="noopener" class="btn btn-ghost-dark btn-lg">Seguici su Instagram</a>
+            </div>
+            <div class="pv-cta-contacts"><a href="mailto:info@savservice.it">info@savservice.it</a> · <a href="tel:+390456117147">045 6117147</a></div>
+        </div>
+    </section>
+
     <!-- CONTATTI -->
     <section class="section" id="contatti">
         <div class="container">
             <div class="section-header reveal">
                 <div class="section-label">Contatti</div>
-                <h2>Scopri subito a quanto ammonta il tuo beneficio</h2>
+                <h2>Scopri a quanto ammonta <em>il tuo beneficio</em>.</h2>
                 <p>Compilando il modulo ci dai le informazioni necessarie per una prima valutazione. Ti ricontattiamo entro 24 ore con una stima concreta.</p>
             </div>
             <div class="contatti-grid reveal">
@@ -601,7 +682,6 @@
             </div>
         </div>
     </section>
-
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
@@ -610,7 +690,7 @@
                     <img src="assets/logo-SAV.svg" alt="SAV Service" height="36">
                 </a>
                 <nav class="footer-links" aria-label="Footer navigation">
-                    <a href="#cosa-facciamo">Agevolazioni</a>
+                    <a href="#misure">Agevolazioni</a>
                     <a href="#team">Team</a>
                     <a href="#lavora-con-noi">Lavora con noi</a>
                     <a href="#contatti">Contatti</a>
@@ -647,7 +727,183 @@
             </div>
         </div>
     </div>
+    <script>
+    /* Giorni all'apertura della ZES 2027 */
+    (function () {
+        var open = new Date(2027, 2, 31);
+        var now = new Date(); now.setHours(0, 0, 0, 0);
+        document.getElementById('zes-days').textContent = Math.max(0, Math.round((open - now) / 86400000));
+    })();
 
+    /* Cifre che salgono quando entrano nello schermo */
+    (function () {
+        var els = document.querySelectorAll('[data-count]');
+        function run(el) {
+            var end = parseFloat(el.getAttribute('data-count')), dec = +(el.getAttribute('data-dec') || 0), t0 = null;
+            function step(ts) {
+                if (t0 === null) t0 = ts;
+                var p = Math.min((ts - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 3);
+                el.textContent = (end * e).toFixed(dec).replace('.', ',');
+                if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        els.forEach(function (el) { el.textContent = (0).toFixed(+(el.getAttribute('data-dec') || 0)).replace('.', ','); });
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } });
+        }, { threshold: .6 });
+        els.forEach(function (el) { io.observe(el); });
+    })();
+
+    /* Il volo di Blu parte quando la timeline è ben dentro lo schermo */
+    (function () {
+        var wrap = document.querySelector('.pv-history-wrap');
+        if (!wrap) return;
+        if (!('IntersectionObserver' in window)) { wrap.classList.add('flown'); return; }
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) { wrap.classList.add('flown'); io.disconnect(); }
+        }, { rootMargin: '0px 0px -35% 0px' });
+        io.observe(wrap);
+    })();
+
+
+    var CASES = [
+    {
+        title: 'Catena <em>del freddo</em>', kicker: 'Logistica refrigerata e ghiaccio · Sardegna',
+        img: 'settore_freddo.jpg', credit: '€ 1.099.075', creditLabel: 'credito 2021 – 2024',
+        sub: 'su € 2.351.177 di investimenti, più il progetto ZES 2026 in corso',
+        intro: 'Due imprese della stessa area industriale, una per il magazzinaggio refrigerato e una per la produzione di ghiaccio, che crescono dal 2021 con il credito Mezzogiorno e la ZES Unica.',
+        kpis: [['€ 1.099.075', 'credito d\'imposta 2021-2024', 1], ['€ 2.351.177', 'investimenti agevolati'], ['6', 'progetti in 6 anni']],
+        timeline: [
+            ['2021 – 2022', 'Credito Mezzogiorno', 'Logistica: primo magazzino', 'Fotovoltaico, gestione del magazzino e scaffalature. € 496.378 di investimenti, credito di € 223.370 (45%).'],
+            ['2021 – 2022', 'Credito Mezzogiorno', 'Ghiaccio: la linea di produzione', 'Fabbricatori di ghiaccio, confezionatrice, cella frigorifera, pesatura e fotovoltaico. € 430.982, credito di € 193.942.'],
+            ['2022 – 2023', 'Credito Mezzogiorno', 'Logistica: secondo magazzino', 'Celle frigorifere, allestimento frigorifero di un autocarro, sistema vocale per gli ordini. € 581.355, credito di € 261.610.'],
+            ['2023', 'Credito Mezzogiorno', 'Ghiaccio: nuovi investimenti', '€ 21.570 di investimenti, credito di € 9.707.'],
+            ['2024', 'ZES Unica', 'Ghiaccio: nuovo impianto di fabbricazione', 'Impianto con asciugatura, movimentazione e tritatura, strutture e allacciamenti. € 820.892, credito di € 410.446 (50%).'],
+            ['2026', 'ZES Unica · in corso', 'Logistica: distribuzione e continuità operativa', 'Prenotati € 292.490 e € 146.245 di credito: allestimento isotermico, gruppo elettrogeno, anticella refrigerata.', 1]
+        ],
+        lessons: [['Più misure, stessi siti', 'Gli stessi stabilimenti agevolati in più annualità, prima con il credito Mezzogiorno e poi con la ZES.'], ['Gli allestimenti dei mezzi', 'L\'allestimento frigorifero di un autocarro è agevolabile come bene distinto dal veicolo.'], ['Impianto e opere accessorie', 'Basamenti, strutture, allacciamenti e ingegneria rientrano come parte dell\'impianto.']]
+    },
+    {
+        title: 'Hotel e <em>ristorazione</em>', kicker: 'Struttura ricettiva, ristorante e gelateria · Gallura',
+        img: 'settore_turismo.jpg', credit: '€ 1.150.689', creditLabel: 'credito 2023 – 2025',
+        sub: 'su € 2.305.127 di investimenti, più € 1,55 mln prenotati nel 2026',
+        intro: 'Un gruppo dell\'ospitalità che in quattro anni ha acquistato immobili, arredato appartamenti e aperto nuovi locali, con una pratica per ciascuna società.',
+        kpis: [['€ 1.150.689', 'credito d\'imposta 2023-2025', 1], ['€ 2.305.127', 'investimenti agevolati'], ['3', 'società, una pratica ciascuna']],
+        timeline: [
+            ['2023', 'Credito Mezzogiorno', 'Struttura ricettiva', 'Primi investimenti sulla struttura: € 37.500, credito di € 16.875.'],
+            ['2024', 'ZES Unica', 'Struttura ricettiva e ristorante', 'Struttura € 151.840, credito di € 75.920. Ristorante € 210.061, credito di € 105.031.'],
+            ['2025', 'ZES Unica', 'Acquisto di immobili e nuovi locali', 'Immobile e appartamenti arredati € 1.064.216 (credito € 532.108); terreno e gelateria € 585.000 (credito € 292.500); ristorazione € 256.510 (credito € 128.255).'],
+            ['2026', 'ZES Unica · in corso', 'Energia e ampliamenti', 'Prenotati € 950.000 per la struttura (fotovoltaico, pompe di calore, opere edili) e € 600.000 per il ristorante.', 1]
+        ],
+        lessons: [['Il leasing', 'In rendicontazione fanno fede la data di stipula del contratto e il verbale di consegna.'], ['Una pratica per società', 'Ogni società presenta la propria comunicazione e matura il proprio credito.'], ['Le opere edili', 'Sulle strutture ricettive sono agevolabili solo come nuova costruzione o ampliamento.']]
+    },
+    {
+        title: 'Settore <em>nautico</em>', kicker: 'Refit, charter e noleggio · Sardegna',
+        img: 'settore_nautica.jpg', credit: '€ 1.824.040', creditLabel: 'credito ZES 2024 – 2026',
+        sub: 'su € 3.648.079 di investimenti, più il terzo lotto del cantiere',
+        intro: 'Tre imprese della nautica, dal cantiere a terra alla flotta in mare: una nuova sede per il refit costruita per lotti e due flotte per charter e noleggio.',
+        kpis: [['€ 1.824.040', 'credito d\'imposta ZES', 1], ['€ 3.648.079', 'investimenti agevolati'], ['3', 'imprese della filiera']],
+        timeline: [
+            ['2024', 'ZES Unica', 'Cantiere, primo lotto', 'Fabbricato strumentale, impianti e attrezzature della nuova sede. € 2.029.162 rendicontati, credito di € 1.014.581.'],
+            ['2025', 'ZES Unica', 'Secondo lotto e flotta charter', 'Cantiere € 884.637 (credito € 442.319). Charter: gommoni, motori e opificio, € 470.702 (credito € 235.351).'],
+            ['2026', 'ZES Unica · in corso', 'Terzo lotto e nuova sede di noleggio', 'Cantiere: prenotati € 815.478. Noleggio: battello, gommone, motore e terreno per € 263.578.', 1]
+        ],
+        lessons: [['Un fabbricato, più annualità', 'La sede è costruita per lotti: ogni anno si agevola la parte realizzata.'], ['Le imbarcazioni', 'Gommoni, battelli e motori a noleggio sono attrezzature agevolabili.'], ['Il limite sugli immobili', 'Su € 2,07 mln di opere edili, agevolabili € 1,12 mln: pari al costo dei beni mobili.']]
+    },
+    {
+        title: 'Grande <em>distribuzione</em>', kicker: 'Supermercati, discount e panificio · Sardegna',
+        img: 'settore_gdo.jpg', credit: '€ 1.415.143', creditLabel: 'credito ZES 2024 – 2025',
+        sub: 'su € 3.477.041 di investimenti, più € 2,3 mln prenotati nel 2026',
+        intro: 'Un gruppo familiare della distribuzione alimentare che apre e rinnova i propri punti vendita e amplia il panificio, con una pratica per ciascuna società.',
+        kpis: [['€ 1.415.143', 'credito d\'imposta 2024-2025', 1], ['€ 3.477.041', 'investimenti agevolati'], ['5', 'società del gruppo']],
+        timeline: [
+            ['2024', 'ZES Unica', 'Due nuovi punti vendita', 'Supermercato a Sassari con acquisto dell\'immobile, € 1.394.771 (credito € 557.908). Discount ad Alghero, € 1.247.714 (credito € 499.086).'],
+            ['2025', 'ZES Unica', 'Rinnovo e panificio', 'Nuova refrigerazione e reparti, quasi tutto in leasing: € 591.290. Nuova linea per il panificio-pasticceria: € 243.266.'],
+            ['2026', 'ZES Unica · in corso', 'Tre nuovi progetti', 'Due punti vendita e un bistrot: prenotati € 2.300.000 e € 870.000 di credito.', 1]
+        ],
+        lessons: [['Il limite sugli immobili', 'Su € 2,6 mln di acquisto dell\'immobile sono stati agevolati € 683.628.'], ['Un gruppo, più pratiche', 'Ogni società matura il proprio credito sul proprio punto vendita.'], ['Il leasing', 'Nel rinnovo 2025 quasi tutti i beni sono in leasing.']]
+    },
+    {
+        title: 'Noleggio <em>mezzi</em>', kicker: 'Carrelli elevatori e movimentazione · Umbria',
+        img: 'settore_edilizia.jpg', credit: '€ 355.199', creditLabel: 'credito ZES 2025',
+        sub: 'su € 1.420.796 di mezzi, più € 1,7 mln prenotati nel 2026',
+        intro: 'Un\'impresa umbra di noleggio che amplia la flotta con la ZES Unica, in un comune incluso nella Carta degli aiuti: un centinaio di mezzi agevolati in un solo anno.',
+        kpis: [['€ 355.199', 'credito d\'imposta 2025', 1], ['€ 1.420.796', 'investimenti agevolati'], ['~100', 'mezzi agevolati nel 2025']],
+        timeline: [
+            ['2025', 'ZES Unica', 'Ampliamento della flotta a noleggio', 'Carrelli elevatori, stoccatori, transpallet e attrezzature. € 1.420.796 rendicontati, credito di € 355.199 (25%).'],
+            ['2025', 'Certificazione', 'Certificazione dei costi', 'Fascicolo con fatture, DDT e identificativi SDI di ogni mezzo, certificato da una società di revisione.'],
+            ['2026', 'ZES Unica · in corso', 'Secondo ampliamento', 'Prenotati € 1.700.000 di investimenti e € 425.000 di credito.', 1]
+        ],
+        lessons: [['Conta la consegna', 'Mezzi ordinati nel 2024 e consegnati nel 2025 rientrano nella ZES 2025.'], ['Beni che lavorano fuori sede', 'I mezzi operano presso i clienti ma fanno riferimento alla sede: agevolabili.'], ['Non solo il Mezzogiorno', 'In Umbria, Marche e Abruzzo la ZES vale nei comuni della Carta degli aiuti.']]
+    }
+];
+    CASES.forEach(function (c) { var p = c.kicker.split(" · "); c.region = p.pop(); c.kicker = p.join(" · "); });
+
+    /* Le card vanno create prima di main.js, che le mette nello scorrimento */
+    var casesEl = document.getElementById('cases');
+    CASES.forEach(function (c, i) {
+        var d = document.createElement('div');
+        d.className = 'card card-case pv-case';
+        d.setAttribute('data-case', i);
+        d.setAttribute('role', 'button');
+        d.setAttribute('tabindex', '0');
+        d.innerHTML =
+            '<div class="card-photo" style="background-image:url(\'assets/img/' + c.img + '\')"><span class="pill">' + c.region + '</span></div>' +
+            '<div class="case-ateco">' + c.kicker + '</div><h3>' + c.title.replace(/<\/?em>/g, '') + '</h3><p>' + c.intro + '</p>' +
+            '<div class="pv-case-figure"><small>' + c.creditLabel + '</small><b>' + c.credit + '</b><span>' + c.sub + '</span></div>' +
+            '<span class="pv-link">Leggi il caso <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg></span>';
+        casesEl.appendChild(d);
+    });
+
+    /* PDF completi, nello stesso ordine di CASES */
+    var CASE_PDF = ['Case_history_Catena_del_freddo.pdf', 'Case_history_Hotel_ristorazione.pdf', 'Case_history_Nautica.pdf', 'Case_history_Supermercati.pdf', 'Case_history_Noleggio_mezzi.pdf'];
+    var caseModal = document.getElementById('case-modal');
+    var lastCase = null;
+    function openCase(i) {
+        var c = CASES[i];
+        lastCase = document.activeElement;
+        document.getElementById('case-modal-title').textContent = c.title.replace(/<\/?em>/g, '');
+        document.getElementById('case-modal-sub').textContent = c.kicker + ' · ' + c.region;
+        document.getElementById('case-modal-pdf').href = 'assets/docs/' + CASE_PDF[i];
+        document.getElementById('case-modal-kpis').innerHTML = c.kpis.map(function (k) {
+            return '<div class="pv-kpi' + (k[2] ? ' hl' : '') + '"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>';
+        }).join('');
+        document.getElementById('case-modal-timeline').innerHTML = c.timeline.map(function (t) {
+            return '<li' + (t[4] ? ' class="now"' : '') + '><div><span class="pv-tl-year">' + t[0] + '</span><span class="pv-tl-tag">' + t[1] + '</span></div>' +
+                '<div><div class="pv-tl-title">' + t[2] + '</div><div class="pv-tl-text">' + t[3] + '</div></div></li>';
+        }).join('');
+        document.getElementById('case-modal-lessons').innerHTML = c.lessons.map(function (l) {
+            return '<div class="pv-lesson"><b>' + l[0] + '</b><span>' + l[1] + '</span></div>';
+        }).join('');
+        caseModal.classList.add('open');
+        caseModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        caseModal.querySelector('.pv-modal-card').scrollTop = 0;
+        caseModal.querySelector('.pv-modal-close').focus();
+    }
+    function closeCase() {
+        if (!caseModal.classList.contains('open')) return;
+        caseModal.classList.remove('open');
+        caseModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastCase) lastCase.focus();
+    }
+    document.addEventListener('click', function (e) {
+        var card = e.target.closest('[data-case]');
+        if (card && !e.defaultPrevented) openCase(+card.getAttribute('data-case'));
+    });
+    document.addEventListener('keydown', function (e) {
+        var card = e.target.closest && e.target.closest('[data-case]');
+        if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCase(+card.getAttribute('data-case')); }
+        if (e.key === 'Escape') closeCase();
+    });
+    caseModal.querySelectorAll('[data-close]').forEach(function (el) { el.addEventListener('click', closeCase); });
+    </script>
     <script src="js/main.js?v=5"></script>
+    <script>
+    document.querySelectorAll('[aria-hidden="true"][data-case]').forEach(function (el) { el.setAttribute('tabindex', '-1'); });
+    </script>
 </body>
 </html>
