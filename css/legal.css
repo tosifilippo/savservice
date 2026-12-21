@@ -1,0 +1,62 @@
+/* ============================================================
+   Pagine legali (privacy, cookie) nella veste del restyling 2026.
+   Caricato dopo style.css e restyling.css.
+   ============================================================ */
+
+/* barra in alto: crema piena, Contattaci a destra */
+.nav.scrolled { background: rgba(247,242,232,.96); }
+.nav-inner .nav-cta { margin-left: auto; }
+
+/* intestazione navy, come la scheda delle case history */
+.legal-hero { background: var(--bg-dark); color: rgba(255,255,255,.65); padding: calc(var(--nav-h) + 72px) 0 56px; border-bottom: 3px solid var(--gold); }
+.legal-hero .section-label { color: var(--gold); }
+.legal-hero h1 { font-size: clamp(2.8rem, 5.4vw, 4.4rem); line-height: 1; color: #fff; margin-bottom: 22px; }
+.legal-hero h1 em { color: var(--gold); }
+.legal-hero p { font-size: 14.5px; line-height: 1.6; max-width: 620px; padding-left: 18px; border-left: 2px solid var(--gold); }
+
+/* corpo */
+.legal-body { max-width: 780px; margin: 0 auto; padding: 48px 0 104px; }
+.legal-back { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--purple); border: 1px solid var(--border-hover); border-radius: 100px; padding: 8px 16px; margin-bottom: 24px; transition: background var(--transition), color var(--transition); }
+.legal-back:hover { background: var(--bg-alt); color: var(--text-primary); }
+.legal-body h2 { font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.3rem); font-weight: 500; line-height: 1.1; color: var(--text-primary); margin: 52px 0 16px; padding-top: 28px; border-top: 1px solid var(--border-hover); }
+.legal-back + h2 { margin-top: 16px; }
+.legal-body h2 .n { color: var(--gold-text); font-style: italic; margin-right: 4px; }
+.legal-body h3 { font-size: 15.5px; font-weight: 700; color: var(--text-primary); margin: 28px 0 8px; }
+.legal-body p { font-size: 15.5px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 14px; }
+.legal-body strong { color: var(--text-primary); }
+.legal-body ul { list-style: none; margin: 0 0 16px; }
+.legal-body li { position: relative; padding-left: 20px; font-size: 15.5px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 6px; }
+.legal-body li::before { content: ''; position: absolute; left: 2px; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.legal-body a { color: var(--purple); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(28,90,127,.3); text-underline-offset: 3px; }
+.legal-body a:hover { color: var(--gold-text); text-decoration-color: currentColor; }
+.legal-body .legal-back { text-decoration: none; }
+.legal-body code { font-size: 13px; background: var(--bg-alt); border-radius: 6px; padding: 2px 6px; color: var(--text-primary); }
+
+/* scheda del titolare e riquadri di avvertenza */
+.legal-card { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 14px; padding: 20px 24px; }
+.legal-card p:last-child { margin-bottom: 0; }
+.legal-note { background: var(--bg-alt); border-radius: 18px; padding: 22px 26px; margin: 20px 0; }
+.legal-note h3 { font-family: var(--serif); font-size: 24px; font-weight: 600; margin: 0 0 8px; }
+.legal-note p:last-child { margin-bottom: 0; }
+
+/* tabelle */
+.legal-table-wrap { overflow-x: auto; margin: 18px 0 26px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+.legal-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.legal-table th { text-align: left; padding: 12px 16px; background: var(--bg-alt); font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--purple); border-bottom: 1px solid var(--border); }
+.legal-table td { padding: 14px 16px; border-top: 1px solid var(--border); color: var(--text-secondary); line-height: 1.6; vertical-align: top; }
+.legal-table tr:first-child td { border-top: 0; }
+.legal-table td:first-child { color: var(--text-primary); }
+
+/* etichette del tipo di cookie */
+.cookie-type-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border-radius: 100px; padding: 4px 10px; white-space: nowrap; }
+.badge-tecnico { background: var(--bg-dark); color: #fff; }
+.badge-terza { background: rgba(216,162,66,.2); color: var(--gold-small); }
+
+@media (max-width: 768px) {
+    .legal-hero { padding: calc(var(--nav-h) + 44px) 0 40px; }
+    .legal-body { padding: 32px 0 72px; }
+    .legal-body h2 { margin-top: 40px; padding-top: 22px; }
+    .legal-body p, .legal-body li { font-size: 15px; }
+    .legal-table { min-width: 520px; }
+    .legal-note { padding: 20px; }
+}

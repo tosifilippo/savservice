@@ -2,7 +2,7 @@
    Restyling 2026: veste del profilo Instagram sopra style.css.
    Titoli in Cormorant Garamond, testo in Manrope, palette
    crema / sabbia / navy con l'oro per numeri e filetti.
-   Caricato solo dalla home, dopo style.css.
+   Caricato dalla home e dalle pagine legali, dopo style.css.
    ============================================================ */
 @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('../assets/fonts/CormorantGaramond-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500 600; font-display: swap; src: url('../assets/fonts/CormorantGaramond-italic.woff2') format('woff2'); }
