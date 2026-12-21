@@ -189,6 +189,13 @@
                     return;
                 }
                 return response.json().catch(function () { return null; }).then(function (data) {
+                    /* Con il reCAPTCHA attivo Formspree rifiuta l'invio in background:
+                       si ripiega sull'invio classico, che passa dalla sua verifica */
+                    if (response.status === 403 && data && /recaptcha/i.test(data.error || '')) {
+                        btn.textContent = 'Verifica in corso…';
+                        HTMLFormElement.prototype.submit.call(form);
+                        return;
+                    }
                     throw new Error(formErrorText(data));
                 });
             })
