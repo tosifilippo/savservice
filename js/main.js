@@ -146,6 +146,20 @@
     /* ── Form Formspree ───────────────────────────────────── */
     const form = document.getElementById('contact-form');
     const formSuccess = document.getElementById('form-success');
+    const formError = document.getElementById('form-error');
+
+    /* Messaggi di Formspree resi in italiano; gli altri passano così come sono */
+    function formErrorText(data) {
+        var errs = (data && data.errors) || [];
+        if (!errs.length) {
+            return (data && data.error) ? 'Invio non riuscito: ' + data.error : 'Invio non riuscito. Riprova tra qualche minuto o scrivici a info@savservice.it.';
+        }
+        return errs.map(function (er) {
+            if (er.code === 'TYPE_EMAIL') return 'Controlla l\'indirizzo email: non risulta valido.';
+            if (er.code === 'REQUIRED_FIELD_MISSING' || er.code === 'REQUIRED_FIELD_EMPTY') return 'Compila tutti i campi obbligatori.';
+            return 'Invio non riuscito: ' + er.message;
+        }).join(' ');
+    }
 
     if (form) {
         form.addEventListener('submit', function (e) {
@@ -155,6 +169,8 @@
             const originalText = btn.textContent;
             btn.textContent = 'Invio in corso…';
             btn.disabled = true;
+            formSuccess.classList.remove('show');
+            if (formError) formError.classList.remove('show');
 
             fetch(form.action, {
                 method: 'POST',
@@ -170,14 +186,19 @@
                         btn.textContent = originalText;
                         btn.disabled = false;
                     }, 4000);
-                } else {
-                    throw new Error('Errore invio');
+                    return;
                 }
+                return response.json().catch(function () { return null; }).then(function (data) {
+                    throw new Error(formErrorText(data));
+                });
             })
-            .catch(function () {
-                btn.textContent = 'Errore — riprova';
+            .catch(function (err) {
+                var msg = (err && err.message && err.message !== 'Failed to fetch')
+                    ? err.message
+                    : 'Connessione non riuscita. Controlla la rete e riprova, oppure scrivici a info@savservice.it.';
+                if (formError) { formError.textContent = msg; formError.classList.add('show'); }
+                btn.textContent = originalText;
                 btn.disabled = false;
-                setTimeout(function () { btn.textContent = originalText; }, 3000);
             });
         });
     }
