@@ -335,3 +335,44 @@ h1 em, h2 em { font-style: italic; color: var(--gold-text); }
     .pv-hide-sm { display: none; }
     .hero-sbi-num { font-size: 2rem; }
 }
+
+/* ── Evento di Cagliari (16 febbraio 2027) ──────────────────
+   Stessa composizione di Olbia: sagoma col punto sulla città, velo,
+   foto del luogo (panorama dal porto generato con AI: vedi
+   assets/img/crediti-immagini.txt). */
+.convegno-photo-cagliari {
+    background-image:
+        url('../assets/img/mappa-cagliari.svg'),
+        radial-gradient(ellipse 70% 100% at 0% 0%, rgba(14,36,51,.82) 0%, rgba(14,36,51,.30) 44%, rgba(14,36,51,0) 72%),
+        url('../assets/img/evento-cagliari.jpg');
+}
+.evento-hero-cagliari {
+    background-image:
+        url('../assets/img/mappa-cagliari-chiara.svg'),
+        linear-gradient(100deg, rgba(14,36,51,.95) 0%, rgba(14,36,51,.88) 38%, rgba(27,79,107,.62) 68%, rgba(14,36,51,.55) 100%),
+        url('../assets/img/evento-cagliari-hero.jpg');
+}
+
+/* ── Pagine evento nella veste del restyling ─────────────── */
+.evento-hero { border-bottom: 3px solid var(--gold); }
+.evento-hero h1 { font-size: clamp(2.8rem, 5.6vw, 4.6rem); line-height: 1; color: #fff; margin-bottom: 14px; }
+.evento-hero h1 em { color: var(--gold); }
+.evento-hero-sottotitolo { font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 2.4vw, 1.9rem); color: var(--gold); line-height: 1.2; margin-bottom: 20px; }
+.evento-hero-badge { background: var(--gold); color: var(--bg-dark); border-color: var(--gold); }
+.evento-block h2 { font-size: clamp(1.9rem, 3vw, 2.4rem); }
+.evento-programma .orario { font-family: var(--serif); font-weight: 600; color: var(--gold-text); }
+.evento-form-card h2 { font-size: 2rem; }
+.evento-streaming-note { margin-top: 16px; padding: 16px 18px; background: var(--bg-alt); border-radius: 14px; font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+.evento-streaming-note a { color: var(--purple); font-weight: 700; }
+.evento-programma .orario { font-size: 22px; line-height: 1.1; }
+
+/* Titolo della card in evidenza: style.css lo fissava a 18-24px con un
+   selettore più forte di quello del restyling; l'id #eventi lo supera */
+#eventi .eventi-prossimi-grid .convegno-body h3 { font-size: 36px; line-height: 1.05; }
+.evento-hero-cta { margin-top: 28px; }
+@media (max-width: 900px) {
+    #eventi .eventi-prossimi-grid .convegno-body h3 { font-size: 30px; }
+}
+@media (max-width: 768px) {
+    .evento-hero-cta { width: 100%; justify-content: center; }
+}

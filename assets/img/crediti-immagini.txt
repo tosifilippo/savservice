@@ -57,3 +57,37 @@ produceva object-fit: cover sull'originale.
 
 Per rigenerarle dopo un cambio di foto, ritagliare al centro il quadrato
 più grande possibile e ridurlo a 128x128 con un'interpolazione di qualità.
+
+
+EVENTO DI CAGLIARI  evento-cagliari-hero.jpg · evento-cagliari.jpg ·
+                    mappa-cagliari.svg · mappa-cagliari-chiara.svg
+
+Foto: immagine GENERATA CON AI (ChatGPT), dicembre 2026, su prompt SAV:
+panorama di Cagliari dal porto all'ora dorata (Castello, cupola, portici
+con palme). NON è una foto reale: i dettagli degli edifici sono inventati
+e "ricordano" Cagliari. Va bene come copertina d'atmosfera, non va
+presentata come foto del luogo o della sede. Nessun credito richiesto.
+Originale 1536x1024; ritagliata a 1600x640 (testata) e 900x520 (card).
+
+Sostituisce una prima versione con una foto CC BY-SA 4.0 di Wikimedia
+Commons (Martin Falbisoner), che richiedeva il credito in pagina.
+
+Sostituibile con una foto del T Hotel fornita dall'hotel: basta
+sovrascrivere i due file.
+
+Sagome: duplicate da quelle di Olbia, marcatore spostato sulle coordinate
+di Cagliari (39.224 N, 9.122 E) con la stessa proiezione.
+
+
+MINIATURA  team-matteo-achenza-thumb.jpg
+
+Stesso procedimento delle altre miniature relatori (quadrato centrale,
+128x128, bicubica, qualità 92), qui con Pillow.
+
+
+IMMAGINE PER LE CONDIVISIONI  assets/og-zes-2027-cagliari.jpg (1200x630)
+
+Composta in HTML e fotografata con Chrome headless, con i font del sito:
+sfondo = la stessa immagine AI della copertina, velo navy, sagoma chiara
+con il punto su Cagliari, logo, badge, titolo e sottotitolo, data e sede.
+Se cambia il titolo dell'evento va rigenerata.
