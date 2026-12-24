@@ -82,6 +82,28 @@
     var btn     = form.querySelector('button[type="submit"]');
     var btnText = btn ? btn.textContent : '';
 
+    /* ── Filtri anti-spam che non toccano la compilazione automatica ──
+       Il browser riempie i campi con i dati veri dell'utente: qui si
+       guarda solo COME sono scritti e QUANTO tempo è passato, mai
+       campi nascosti che l'autocompilazione potrebbe riempire.      */
+    var caricataAlle = Date.now();
+
+    /* Stringhe tipo "nzsXNBXVLBmyNzQeRXD": i bot riempiono i campi con
+       lettere casuali che alternano maiuscole e minuscole dentro la
+       stessa parola. Un nome vero ne ha al massimo una ("McDonald",
+       "DeRisi"); da 3 passaggi minuscola→maiuscola in su è un bot.  */
+    function sembraCasuale(testo) {
+        return String(testo || '').split(/\s+/).some(function (parola) {
+            var cambi = parola.match(/[a-z][A-Z]/g);
+            return cambi !== null && cambi.length >= 3;
+        });
+    }
+
+    function valore(nome) {
+        var campo = form.querySelector('[name="' + nome + '"]');
+        return campo ? campo.value : '';
+    }
+
     function mostraErrore(msg) {
         if (error) {
             error.innerHTML = msg;
@@ -98,6 +120,14 @@
 
         /* Honeypot anti-spam: se compilato, il bot crede di aver inviato */
         if (form.querySelector('[name="_gotcha"]').value) return;
+
+        /* Testo casuale in nome, cognome o azienda: al bot mostriamo la
+           conferma, ma non inviamo nulla (niente riga sul foglio, niente
+           email). */
+        if (['nome', 'cognome', 'azienda'].some(function (n) { return sembraCasuale(valore(n)); })) {
+            completa();
+            return;
+        }
 
         if (error) error.classList.remove('show');
         if (success) success.classList.remove('show');
@@ -116,7 +146,18 @@
            sul foglio è scritta, quindi rispedirlo creerebbe iscrizioni doppie.
            FormData produce una richiesta "semplice" (multipart/form-data):
            niente preflight OPTIONS, che Apps Script non gestisce. */
-        fetch(ENDPOINT, { method: 'POST', body: new FormData(form) })
+        /* Modulo inviato in meno di 3 secondi dall'apertura della pagina:
+           una persona, anche con l'autocompilazione, deve almeno spuntare
+           il consenso e premere il pulsante. Non lo scartiamo (meglio
+           un'iscrizione da controllare che un cliente perso): lo segnaliamo
+           nelle note, che finiscono sia sul foglio sia nell'email. */
+        var dati = new FormData(form);
+        var secondi = Math.round((Date.now() - caricataAlle) / 1000);
+        if (secondi < 3) {
+            dati.set('note', '[DA VERIFICARE: modulo inviato in ' + secondi + ' s] ' + (dati.get('note') || ''));
+        }
+
+        fetch(ENDPOINT, { method: 'POST', body: dati })
             .then(function (r) { return r.json(); })
             .then(function (data) {
                 if (data && data.result === 'success') {
